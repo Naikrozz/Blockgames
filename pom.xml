@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>cl.duoc</groupId>
-    <artifactId>maquinaria</artifactId>
+    <artifactId>Blockgames</artifactId>
     <version>1.0</version>
-    <name>Maquinaria</name>
+    <name>Blockgames</name>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
