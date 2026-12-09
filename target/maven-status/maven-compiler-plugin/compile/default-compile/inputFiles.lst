@@ -1,12 +1,12 @@
-C:\Users\ossan\IdeaProjects\Blockgames\src\main\java\cl\duoc\maquinaria\App.java
-C:\Users\ossan\IdeaProjects\Blockgames\src\main\java\cl\duoc\maquinaria\conexion\ConexionBD.java
-C:\Users\ossan\IdeaProjects\Blockgames\src\main\java\cl\duoc\maquinaria\conexion\InicializadorBD.java
-C:\Users\ossan\IdeaProjects\Blockgames\src\main\java\cl\duoc\maquinaria\conexion\PruebaConexion.java
-C:\Users\ossan\IdeaProjects\Blockgames\src\main\java\cl\duoc\maquinaria\controller\MainController.java
-C:\Users\ossan\IdeaProjects\Blockgames\src\main\java\cl\duoc\maquinaria\dao\PersistenciaException.java
-C:\Users\ossan\IdeaProjects\Blockgames\src\main\java\cl\duoc\maquinaria\dao\ProductoDAO.java
-C:\Users\ossan\IdeaProjects\Blockgames\src\main\java\cl\duoc\maquinaria\dao\ProductoDAOMySQL.java
-C:\Users\ossan\IdeaProjects\Blockgames\src\main\java\cl\duoc\maquinaria\Launcher.java
-C:\Users\ossan\IdeaProjects\Blockgames\src\main\java\cl\duoc\maquinaria\model\Pelicula.java
-C:\Users\ossan\IdeaProjects\Blockgames\src\main\java\cl\duoc\maquinaria\model\Producto.java
-C:\Users\ossan\IdeaProjects\Blockgames\src\main\java\cl\duoc\maquinaria\model\Videojuego.java
+C:\Users\Naikros\Desktop\examen desarrollo a objeto\Blockgames\src\main\java\cl\duoc\blockgames\App.java
+C:\Users\Naikros\Desktop\examen desarrollo a objeto\Blockgames\src\main\java\cl\duoc\blockgames\conexion\ConexionBD.java
+C:\Users\Naikros\Desktop\examen desarrollo a objeto\Blockgames\src\main\java\cl\duoc\blockgames\conexion\InicializadorBD.java
+C:\Users\Naikros\Desktop\examen desarrollo a objeto\Blockgames\src\main\java\cl\duoc\blockgames\conexion\PruebaConexion.java
+C:\Users\Naikros\Desktop\examen desarrollo a objeto\Blockgames\src\main\java\cl\duoc\blockgames\controller\MainController.java
+C:\Users\Naikros\Desktop\examen desarrollo a objeto\Blockgames\src\main\java\cl\duoc\blockgames\dao\PersistenciaException.java
+C:\Users\Naikros\Desktop\examen desarrollo a objeto\Blockgames\src\main\java\cl\duoc\blockgames\dao\ProductoDAO.java
+C:\Users\Naikros\Desktop\examen desarrollo a objeto\Blockgames\src\main\java\cl\duoc\blockgames\dao\ProductoDAOMySQL.java
+C:\Users\Naikros\Desktop\examen desarrollo a objeto\Blockgames\src\main\java\cl\duoc\blockgames\Launcher.java
+C:\Users\Naikros\Desktop\examen desarrollo a objeto\Blockgames\src\main\java\cl\duoc\blockgames\model\Pelicula.java
+C:\Users\Naikros\Desktop\examen desarrollo a objeto\Blockgames\src\main\java\cl\duoc\blockgames\model\Producto.java
+C:\Users\Naikros\Desktop\examen desarrollo a objeto\Blockgames\src\main\java\cl\duoc\blockgames\model\Videojuego.java

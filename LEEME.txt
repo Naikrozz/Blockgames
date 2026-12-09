@@ -1,14 +1,14 @@
 MAQUINARIA - PROYECTO BASE EP3
 ===============================
 
-Ejecución: clase cl.duoc.maquinaria.Launcher (o mvn javafx:run).
+Ejecución: clase cl.duoc.blockgames.Launcher (o mvn javafx:run).
 Mientras no asignes tu implementación de MaquinaDAO, la ventana se abre
 y el área de mensajes indica que aún no hay una implementación asignada.
 
 
 ESTRUCTURA
 ----------
-cl.duoc.maquinaria
+cl.duoc.blockgames
   Launcher, App              Inicio de la aplicación (no modificar).
   model/                     Maquina, Excavadora, CargadorFrontal, Certificable (no modificar).
   dao/                       MaquinaDAO y PersistenciaException (no modificar).
