@@ -1,8 +1,8 @@
 package cl.duoc.maquinaria.controller;
 
-import cl.duoc.maquinaria.dao.MaquinaDAO;
+import cl.duoc.maquinaria.dao.ProductoDAO;
 import cl.duoc.maquinaria.dao.PersistenciaException;
-import cl.duoc.maquinaria.dao.MaquinaDAOMySQL;
+import cl.duoc.maquinaria.dao.ProductoDAOMySQL;
 import cl.duoc.maquinaria.model.Producto;
 import cl.duoc.maquinaria.model.Pelicula;
 import cl.duoc.maquinaria.model.Videojuego;
@@ -11,7 +11,6 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -31,18 +30,27 @@ public class MainController {
     //      (por ejemplo: = new MiImplementacionDAO();).
     //      No es necesario modificar ninguna otra parte de esta clase.
     // =====================================================================
-    private final MaquinaDAO dao = new MaquinaDAOMySQL();
+    private final ProductoDAO dao = new ProductoDAOMySQL();
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
 
     @FXML private ComboBox<String> cbTipo;
+
     @FXML private TextField txtCodigo;
-    @FXML private TextField txtHorasUso;
-    @FXML private TextField txtPotencia;
-    @FXML private TextField txtPesoToneladas;
-    @FXML private CheckBox chkMantencionAlDia;
-    @FXML private CheckBox chkCertificacion;
-    @FXML private TextField txtCapacidadBalde;
+    @FXML private TextField txtTitulo;
+    @FXML private TextField txtPrecioArriendo;
+    @FXML private TextField txtCantidadCopias;
+
+    @FXML private TextField txtGenero;
+    @FXML private TextField txtClasificacionEdad;
+    @FXML private TextField txtFormatoFisico;
+
+    @FXML private TextField txtDirector;
+    @FXML private TextField txtDuracionMinutos;
+
+    @FXML private TextField txtPlataforma;
+    @FXML private TextField txtNumeroJugadores;
+
     @FXML private Button btnRegistrar;
     @FXML private Button btnCancelar;
 
@@ -50,32 +58,53 @@ public class MainController {
     @FXML private TableColumn<Producto, Integer> colId;
     @FXML private TableColumn<Producto, String> colTipo;
     @FXML private TableColumn<Producto, String> colCodigo;
-    @FXML private TableColumn<Producto, Integer> colHorasUso;
-    @FXML private TableColumn<Producto, Double> colPotencia;
-    @FXML private TableColumn<Producto, String> colCosto;
+    @FXML private TableColumn<Producto, String> colTitulo;
+    @FXML private TableColumn<Producto, String> colPrecioArriendo;
+    @FXML private TableColumn<Producto, Integer> colCantidadCopias;
 
     @FXML private Label lblMensaje;
 
     /** Registro que se está editando; null cuando el formulario registra uno nuevo. */
     private Producto enEdicion;
 
+
     @FXML
     private void initialize() {
-        cbTipo.setItems(FXCollections.observableArrayList(Pelicula.TIPO, Videojuego.TIPO));
-        cbTipo.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo());
+        cbTipo.setItems(FXCollections.observableArrayList(
+                Pelicula.TIPO,
+                Videojuego.TIPO
+        ));
 
-        colId.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getId()));
-        colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
-        colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
-        colHorasUso.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getHorasUso()));
-        colPotencia.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getPotencia()));
-        colCosto.setCellValueFactory(c ->
-                new SimpleStringProperty(formatearCosto(c.getValue().calcularCostoServicio())));
-        tabla.setPlaceholder(new Label("No hay máquinas para mostrar."));
+        cbTipo.valueProperty().addListener(
+                (obs, anterior, actual) -> actualizarCamposPorTipo()
+        );
+
+        colId.setCellValueFactory(c ->
+                new SimpleObjectProperty<>(c.getValue().getId()));
+
+        colTipo.setCellValueFactory(c ->
+                new SimpleStringProperty(c.getValue().getTipoProducto()));
+
+        colCodigo.setCellValueFactory(c ->
+                new SimpleStringProperty(c.getValue().getCodigo()));
+
+        colTitulo.setCellValueFactory(c ->
+                new SimpleStringProperty(c.getValue().getTitulo()));
+
+        colPrecioArriendo.setCellValueFactory(c ->
+                new SimpleStringProperty(
+                        formatearCosto(c.getValue().getPrecioArriendo())
+                ));
+
+        colCantidadCopias.setCellValueFactory(c ->
+                new SimpleObjectProperty<>(c.getValue().getCantidadCopias()));
+
+        tabla.setPlaceholder(new Label("No hay productos para mostrar."));
 
         limpiarFormulario();
         cargarTabla();
     }
+
 
     // ---------------------------------------------------------------- acciones
 
@@ -110,32 +139,52 @@ public class MainController {
         }
     }
 
+
     @FXML
     private void onEditar() {
         Producto seleccionada = tabla.getSelectionModel().getSelectedItem();
+
         if (seleccionada == null) {
-            mostrarError("Selecciona una máquina de la tabla para editar.");
+            mostrarError("Selecciona un producto de la tabla para editar.");
             return;
         }
+
         enEdicion = seleccionada;
-        cbTipo.setValue(seleccionada.getTipo());
+
+        cbTipo.setValue(seleccionada.getTipoProducto());
         cbTipo.setDisable(true);
+
         txtCodigo.setText(seleccionada.getCodigo());
-        txtHorasUso.setText(String.valueOf(seleccionada.getHorasUso()));
-        txtPotencia.setText(String.valueOf(seleccionada.getPotencia()));
-        if (seleccionada instanceof Pelicula excavadora) {
-            txtPesoToneladas.setText(String.valueOf(excavadora.getPesoToneladas()));
-            chkMantencionAlDia.setSelected(excavadora.isMantencionAlDia());
-            chkCertificacion.setSelected(excavadora.isCertificacion());
-        } else if (seleccionada instanceof Videojuego cargadorFrontal) {
-            txtCapacidadBalde.setText(String.valueOf(cargadorFrontal.getCapacidadBalde()));
+        txtTitulo.setText(seleccionada.getTitulo());
+        txtPrecioArriendo.setText(String.valueOf(seleccionada.getPrecioArriendo()));
+        txtCantidadCopias.setText(String.valueOf(seleccionada.getCantidadCopias()));
+
+        if (seleccionada instanceof Pelicula pelicula) {
+            txtGenero.setText(pelicula.getGenero());
+            txtDirector.setText(pelicula.getDirector());
+            txtDuracionMinutos.setText(String.valueOf(pelicula.getDuracionMinutos()));
+            txtClasificacionEdad.setText(pelicula.getClasificacionEdad());
+            txtFormatoFisico.setText(pelicula.getFormatoFisico());
+
+        } else if (seleccionada instanceof Videojuego videojuego) {
+            txtGenero.setText(videojuego.getGenero());
+            txtPlataforma.setText(videojuego.getPlataforma());
+            txtClasificacionEdad.setText(videojuego.getClasificacionEdad());
+            txtNumeroJugadores.setText(String.valueOf(videojuego.getNumeroJugadores()));
+            txtFormatoFisico.setText(videojuego.getFormatoFisico());
         }
+
+        actualizarCamposPorTipo();
+
         btnRegistrar.setText("Guardar cambios");
         btnCancelar.setDisable(false);
+
         txtCodigo.requestFocus();
+
         mostrarInfo("Editando " + describir(seleccionada)
                 + ". Modifica los datos y presiona Guardar cambios.");
     }
+
 
     @FXML
     private void onCancelar() {
@@ -189,20 +238,60 @@ public class MainController {
         return true;
     }
 
+
     private Producto crearDesdeFormulario() {
         String tipo = cbTipo.getValue();
+
         if (tipo == null) {
-            throw new IllegalArgumentException("Selecciona el tipo.");
+            throw new IllegalArgumentException("Selecciona el tipo de producto.");
         }
+
         String codigo = txtCodigo.getText();
-        int horasUso = leerEntero(txtHorasUso.getText(), "Horas de uso: debe ser un número entero.");
-        double potencia = leerDecimal(txtPotencia.getText(), "Potencia: debe ser un número.");
+        String titulo = txtTitulo.getText();
+
+        double precioArriendo = leerDecimal(
+                txtPrecioArriendo.getText(),
+                "Precio de arriendo: debe ser un número."
+        );
+
+        int cantidadCopias = leerEntero(
+                txtCantidadCopias.getText(),
+                "Cantidad de copias: debe ser un número entero."
+        );
+
+        String genero = txtGenero.getText();
+        String clasificacionEdad = txtClasificacionEdad.getText();
+        String formatoFisico = txtFormatoFisico.getText();
 
         if (Pelicula.TIPO.equals(tipo)) {
-            return new Pelicula(codigo, horasUso, potencia, leerDecimal(txtPesoToneladas.getText(), "Peso: debe ser un número."), chkMantencionAlDia.isSelected(), chkCertificacion.isSelected());
+            return new Pelicula(
+                    codigo,
+                    titulo,
+                    precioArriendo,
+                    cantidadCopias,
+                    genero,
+                    txtDirector.getText(),
+                    leerEntero(txtDuracionMinutos.getText(),
+                            "Duración: debe ser un número entero."),
+                    clasificacionEdad,
+                    formatoFisico
+            );
         }
-        return new Videojuego(codigo, horasUso, potencia, leerDecimal(txtCapacidadBalde.getText(), "Capacidad balde: debe ser un número."));
+
+        return new Videojuego(
+                codigo,
+                titulo,
+                precioArriendo,
+                cantidadCopias,
+                genero,
+                txtPlataforma.getText(),
+                clasificacionEdad,
+                leerEntero(txtNumeroJugadores.getText(),
+                        "Número de jugadores: debe ser un número entero."),
+                formatoFisico
+        );
     }
+
 
     private int leerEntero(String texto, String mensajeError) {
         try {
@@ -220,28 +309,46 @@ public class MainController {
         }
     }
 
+
     private void actualizarCamposPorTipo() {
-        boolean esTipo1 = Pelicula.TIPO.equals(cbTipo.getValue());
-        boolean esTipo2 = Videojuego.TIPO.equals(cbTipo.getValue());
-        txtPesoToneladas.setDisable(!esTipo1);
-        chkMantencionAlDia.setDisable(!esTipo1);
-        chkCertificacion.setDisable(!esTipo1);
-        txtCapacidadBalde.setDisable(!esTipo2);
+        boolean esPelicula = Pelicula.TIPO.equals(cbTipo.getValue());
+        boolean esVideojuego = Videojuego.TIPO.equals(cbTipo.getValue());
+
+        txtGenero.setDisable(!esPelicula && !esVideojuego);
+        txtClasificacionEdad.setDisable(!esPelicula && !esVideojuego);
+        txtFormatoFisico.setDisable(!esPelicula && !esVideojuego);
+
+        txtDirector.setDisable(!esPelicula);
+        txtDuracionMinutos.setDisable(!esPelicula);
+
+        txtPlataforma.setDisable(!esVideojuego);
+        txtNumeroJugadores.setDisable(!esVideojuego);
     }
+
 
     private void limpiarFormulario() {
         enEdicion = null;
         cbTipo.setDisable(false);
         cbTipo.setValue(null);
+
         txtCodigo.clear();
-        txtHorasUso.clear();
-        txtPotencia.clear();
-        txtPesoToneladas.clear();
-        chkMantencionAlDia.setSelected(false);
-        chkCertificacion.setSelected(false);
-        txtCapacidadBalde.clear();
+        txtTitulo.clear();
+        txtPrecioArriendo.clear();
+        txtCantidadCopias.clear();
+
+        txtGenero.clear();
+        txtClasificacionEdad.clear();
+        txtFormatoFisico.clear();
+
+        txtDirector.clear();
+        txtDuracionMinutos.clear();
+
+        txtPlataforma.clear();
+        txtNumeroJugadores.clear();
+
         btnRegistrar.setText("Registrar");
         btnCancelar.setDisable(true);
+
         actualizarCamposPorTipo();
         tabla.getSelectionModel().clearSelection();
     }

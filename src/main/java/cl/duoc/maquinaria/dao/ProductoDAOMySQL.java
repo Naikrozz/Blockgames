@@ -16,11 +16,11 @@ import cl.duoc.maquinaria.conexion.InicializadorBD;
 
 
 
-public class MaquinaDAOMySQL implements MaquinaDAO {
+public class ProductoDAOMySQL implements ProductoDAO {
 
     private final PersistenciaException errorInicializacion;
 
-    public MaquinaDAOMySQL() {
+    public ProductoDAOMySQL() {
         PersistenciaException error = null;
 
         try {
