@@ -5,7 +5,7 @@ import cl.duoc.maquinaria.dao.PersistenciaException;
 import cl.duoc.maquinaria.dao.MaquinaDAOMySQL;
 import cl.duoc.maquinaria.model.Producto;
 import cl.duoc.maquinaria.model.Pelicula;
-import cl.duoc.maquinaria.model.CargadorFrontal;
+import cl.duoc.maquinaria.model.Videojuego;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -61,7 +61,7 @@ public class MainController {
 
     @FXML
     private void initialize() {
-        cbTipo.setItems(FXCollections.observableArrayList(Pelicula.TIPO, CargadorFrontal.TIPO));
+        cbTipo.setItems(FXCollections.observableArrayList(Pelicula.TIPO, Videojuego.TIPO));
         cbTipo.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo());
 
         colId.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getId()));
@@ -127,7 +127,7 @@ public class MainController {
             txtPesoToneladas.setText(String.valueOf(excavadora.getPesoToneladas()));
             chkMantencionAlDia.setSelected(excavadora.isMantencionAlDia());
             chkCertificacion.setSelected(excavadora.isCertificacion());
-        } else if (seleccionada instanceof CargadorFrontal cargadorFrontal) {
+        } else if (seleccionada instanceof Videojuego cargadorFrontal) {
             txtCapacidadBalde.setText(String.valueOf(cargadorFrontal.getCapacidadBalde()));
         }
         btnRegistrar.setText("Guardar cambios");
@@ -201,7 +201,7 @@ public class MainController {
         if (Pelicula.TIPO.equals(tipo)) {
             return new Pelicula(codigo, horasUso, potencia, leerDecimal(txtPesoToneladas.getText(), "Peso: debe ser un número."), chkMantencionAlDia.isSelected(), chkCertificacion.isSelected());
         }
-        return new CargadorFrontal(codigo, horasUso, potencia, leerDecimal(txtCapacidadBalde.getText(), "Capacidad balde: debe ser un número."));
+        return new Videojuego(codigo, horasUso, potencia, leerDecimal(txtCapacidadBalde.getText(), "Capacidad balde: debe ser un número."));
     }
 
     private int leerEntero(String texto, String mensajeError) {
@@ -222,7 +222,7 @@ public class MainController {
 
     private void actualizarCamposPorTipo() {
         boolean esTipo1 = Pelicula.TIPO.equals(cbTipo.getValue());
-        boolean esTipo2 = CargadorFrontal.TIPO.equals(cbTipo.getValue());
+        boolean esTipo2 = Videojuego.TIPO.equals(cbTipo.getValue());
         txtPesoToneladas.setDisable(!esTipo1);
         chkMantencionAlDia.setDisable(!esTipo1);
         chkCertificacion.setDisable(!esTipo1);

@@ -2,7 +2,7 @@ package cl.duoc.maquinaria.dao;
 
 import cl.duoc.maquinaria.conexion.ConexionBD;
 import cl.duoc.maquinaria.model.Pelicula;
-import cl.duoc.maquinaria.model.CargadorFrontal;
+import cl.duoc.maquinaria.model.Videojuego;
 import cl.duoc.maquinaria.model.Producto;
 
 import java.sql.Connection;
@@ -85,7 +85,7 @@ public class MaquinaDAOMySQL implements MaquinaDAO {
                     double capacidadBalde =
                             resultado.getDouble("capacidad_balde");
 
-                    maquina = new CargadorFrontal(
+                    maquina = new Videojuego(
                             codigo,
                             horasUso,
                             potencia,
@@ -124,7 +124,7 @@ public class MaquinaDAOMySQL implements MaquinaDAO {
 
             if (maquina instanceof Pelicula) {
                 idTipo = 1;
-            } else if (maquina instanceof CargadorFrontal) {
+            } else if (maquina instanceof Videojuego) {
                 idTipo = 2;
             } else {
                 throw new PersistenciaException("Tipo de máquina no válido.");
@@ -146,7 +146,7 @@ public class MaquinaDAOMySQL implements MaquinaDAO {
 
             } else {
 
-                CargadorFrontal cargador = (CargadorFrontal) maquina;
+                Videojuego cargador = (Videojuego) maquina;
 
                 sentencia.setNull(5, java.sql.Types.DECIMAL);
                 sentencia.setNull(6, java.sql.Types.BOOLEAN);
@@ -179,7 +179,7 @@ public class MaquinaDAOMySQL implements MaquinaDAO {
 
             if (maquina instanceof Pelicula) {
                 idTipo = 1;
-            } else if (maquina instanceof CargadorFrontal) {
+            } else if (maquina instanceof Videojuego) {
                 idTipo = 2;
             } else {
                 throw new PersistenciaException("Tipo de máquina no válido.");
@@ -201,7 +201,7 @@ public class MaquinaDAOMySQL implements MaquinaDAO {
 
             } else {
 
-                CargadorFrontal cargador = (CargadorFrontal) maquina;
+                Videojuego cargador = (Videojuego) maquina;
 
                 sentencia.setNull(5, java.sql.Types.DECIMAL);
                 sentencia.setNull(6, java.sql.Types.BOOLEAN);
