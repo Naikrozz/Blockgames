@@ -3,7 +3,7 @@ package cl.duoc.maquinaria.dao;
 import cl.duoc.maquinaria.conexion.ConexionBD;
 import cl.duoc.maquinaria.model.Excavadora;
 import cl.duoc.maquinaria.model.CargadorFrontal;
-import cl.duoc.maquinaria.model.Maquina;
+import cl.duoc.maquinaria.model.Producto;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -37,12 +37,12 @@ public class MaquinaDAOMySQL implements MaquinaDAO {
 
 
     @Override
-    public List<Maquina> obtenerTodos() throws PersistenciaException {
+    public List<Producto> obtenerTodos() throws PersistenciaException {
         if (errorInicializacion != null) {
             throw errorInicializacion;
         }
 
-        List<Maquina> maquinas = new ArrayList<>();
+        List<Producto> maquinas = new ArrayList<>();
 
         String sql = "SELECT * FROM maquina";
 
@@ -58,7 +58,7 @@ public class MaquinaDAOMySQL implements MaquinaDAO {
                 int horasUso = resultado.getInt("horas_uso");
                 double potencia = resultado.getDouble("potencia");
 
-                Maquina maquina;
+                Producto maquina;
 
                 if (idTipo == 1) {
 
@@ -110,7 +110,7 @@ public class MaquinaDAOMySQL implements MaquinaDAO {
     }
 
     @Override
-    public void insertar(Maquina maquina) throws PersistenciaException {
+    public void insertar(Producto maquina) throws PersistenciaException {
 
         String sql = "INSERT INTO maquina "
                 + "(id_tipo, codigo, horas_uso, potencia, peso_toneladas, "
@@ -164,7 +164,7 @@ public class MaquinaDAOMySQL implements MaquinaDAO {
     }
 
     @Override
-    public void actualizar(Maquina maquina) throws PersistenciaException {
+    public void actualizar(Producto maquina) throws PersistenciaException {
 
         String sql = "UPDATE maquina SET "
                 + "id_tipo = ?, codigo = ?, horas_uso = ?, potencia = ?, "

@@ -5,7 +5,7 @@ package cl.duoc.maquinaria.model;
  * <p>
  * Costo del servicio: base de $150.000; si no cuenta con mantención al día, se incrementa en un 25%.
  */
-public class Excavadora extends Maquina implements Certificable {
+public class Excavadora extends Producto implements Certificable {
 
     public static final String TIPO = "Excavadora";
     private static final double COSTO_BASE = 150000;

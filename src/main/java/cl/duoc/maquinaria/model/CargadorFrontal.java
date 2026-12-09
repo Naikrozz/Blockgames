@@ -5,7 +5,7 @@ package cl.duoc.maquinaria.model;
  * <p>
  * Costo del servicio: base de $120.000; si la capacidad del balde supera 3 metros cúbicos, se incrementa en un 20%.
  */
-public class CargadorFrontal extends Maquina {
+public class CargadorFrontal extends Producto {
 
     public static final String TIPO = "Cargador Frontal";
     private static final double COSTO_BASE = 120000;

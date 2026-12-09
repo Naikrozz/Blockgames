@@ -3,7 +3,7 @@ package cl.duoc.maquinaria.controller;
 import cl.duoc.maquinaria.dao.MaquinaDAO;
 import cl.duoc.maquinaria.dao.PersistenciaException;
 import cl.duoc.maquinaria.dao.MaquinaDAOMySQL;
-import cl.duoc.maquinaria.model.Maquina;
+import cl.duoc.maquinaria.model.Producto;
 import cl.duoc.maquinaria.model.Excavadora;
 import cl.duoc.maquinaria.model.CargadorFrontal;
 import javafx.beans.property.SimpleObjectProperty;
@@ -46,18 +46,18 @@ public class MainController {
     @FXML private Button btnRegistrar;
     @FXML private Button btnCancelar;
 
-    @FXML private TableView<Maquina> tabla;
-    @FXML private TableColumn<Maquina, Integer> colId;
-    @FXML private TableColumn<Maquina, String> colTipo;
-    @FXML private TableColumn<Maquina, String> colCodigo;
-    @FXML private TableColumn<Maquina, Integer> colHorasUso;
-    @FXML private TableColumn<Maquina, Double> colPotencia;
-    @FXML private TableColumn<Maquina, String> colCosto;
+    @FXML private TableView<Producto> tabla;
+    @FXML private TableColumn<Producto, Integer> colId;
+    @FXML private TableColumn<Producto, String> colTipo;
+    @FXML private TableColumn<Producto, String> colCodigo;
+    @FXML private TableColumn<Producto, Integer> colHorasUso;
+    @FXML private TableColumn<Producto, Double> colPotencia;
+    @FXML private TableColumn<Producto, String> colCosto;
 
     @FXML private Label lblMensaje;
 
     /** Registro que se está editando; null cuando el formulario registra uno nuevo. */
-    private Maquina enEdicion;
+    private Producto enEdicion;
 
     @FXML
     private void initialize() {
@@ -84,7 +84,7 @@ public class MainController {
         if (!hayDao()) {
             return;
         }
-        Maquina maquina;
+        Producto maquina;
         try {
             maquina = crearDesdeFormulario();
         } catch (IllegalArgumentException e) {
@@ -112,7 +112,7 @@ public class MainController {
 
     @FXML
     private void onEditar() {
-        Maquina seleccionada = tabla.getSelectionModel().getSelectedItem();
+        Producto seleccionada = tabla.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
             mostrarError("Selecciona una máquina de la tabla para editar.");
             return;
@@ -148,7 +148,7 @@ public class MainController {
         if (!hayDao()) {
             return;
         }
-        Maquina seleccionada = tabla.getSelectionModel().getSelectedItem();
+        Producto seleccionada = tabla.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
             mostrarError("Selecciona una máquina de la tabla para eliminar.");
             return;
@@ -189,7 +189,7 @@ public class MainController {
         return true;
     }
 
-    private Maquina crearDesdeFormulario() {
+    private Producto crearDesdeFormulario() {
         String tipo = cbTipo.getValue();
         if (tipo == null) {
             throw new IllegalArgumentException("Selecciona el tipo.");
@@ -246,7 +246,7 @@ public class MainController {
         tabla.getSelectionModel().clearSelection();
     }
 
-    private String describir(Maquina registro) {
+    private String describir(Producto registro) {
         return registro.getCodigo() + " (" + registro.getTipo() + ")";
     }
 
