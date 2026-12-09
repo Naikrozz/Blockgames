@@ -21,7 +21,7 @@ import java.util.Locale;
 
 /**
  * Controlador de la ventana principal: formulario, tabla y área de mensajes.
- * Accede a los datos únicamente a través de la interfaz MaquinaDAO.
+ * Accede a los datos únicamente a través de la interfaz ProductoDAO.
  */
 public class MainController {
 
@@ -113,9 +113,9 @@ public class MainController {
         if (!hayDao()) {
             return;
         }
-        Producto maquina;
+        Producto producto;
         try {
-            maquina = crearDesdeFormulario();
+            producto = crearDesdeFormulario();
         } catch (IllegalArgumentException e) {
             mostrarError(e.getMessage());
             return;
@@ -123,16 +123,16 @@ public class MainController {
 
         try {
             if (enEdicion == null) {
-                dao.insertar(maquina);
+                dao.insertar(producto);
                 cargarTabla();
                 limpiarFormulario();
-                mostrarExito(describir(maquina) + " registrada correctamente.");
+                mostrarExito(describir(producto) + " registrada correctamente.");
             } else {
-                maquina.setId(enEdicion.getId());
-                dao.actualizar(maquina);
+                producto.setId(enEdicion.getId());
+                dao.actualizar(producto);
                 cargarTabla();
                 limpiarFormulario();
-                mostrarExito(describir(maquina) + " actualizada correctamente.");
+                mostrarExito(describir(producto) + " actualizada correctamente.");
             }
         } catch (PersistenciaException e) {
             mostrarError(e.getMessage());
@@ -199,7 +199,7 @@ public class MainController {
         }
         Producto seleccionada = tabla.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
-            mostrarError("Selecciona una máquina de la tabla para eliminar.");
+            mostrarError("Selecciona un producto de la tabla para eliminar.");
             return;
         }
         try {
@@ -232,7 +232,7 @@ public class MainController {
 
     private boolean hayDao() {
         if (dao == null) {
-            mostrarError("Aún no hay una implementación de MaquinaDAO asignada en MainController.");
+            mostrarError("Aún no hay una implementación de ProductoDAO asignada en MainController.");
             return false;
         }
         return true;
@@ -354,7 +354,7 @@ public class MainController {
     }
 
     private String describir(Producto registro) {
-        return registro.getCodigo() + " (" + registro.getTipo() + ")";
+        return registro.getCodigo() + " (" + registro.getTipoProducto() + ")";
     }
 
     private String formatearCosto(double costo) {
