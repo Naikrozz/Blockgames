@@ -1,7 +1,7 @@
 package cl.duoc.maquinaria.dao;
 
 import cl.duoc.maquinaria.conexion.ConexionBD;
-import cl.duoc.maquinaria.model.Excavadora;
+import cl.duoc.maquinaria.model.Pelicula;
 import cl.duoc.maquinaria.model.CargadorFrontal;
 import cl.duoc.maquinaria.model.Producto;
 
@@ -71,7 +71,7 @@ public class MaquinaDAOMySQL implements MaquinaDAO {
                     boolean certificacion =
                             resultado.getBoolean("certificacion");
 
-                    maquina = new Excavadora(
+                    maquina = new Pelicula(
                             codigo,
                             horasUso,
                             potencia,
@@ -122,7 +122,7 @@ public class MaquinaDAOMySQL implements MaquinaDAO {
 
             int idTipo;
 
-            if (maquina instanceof Excavadora) {
+            if (maquina instanceof Pelicula) {
                 idTipo = 1;
             } else if (maquina instanceof CargadorFrontal) {
                 idTipo = 2;
@@ -135,9 +135,9 @@ public class MaquinaDAOMySQL implements MaquinaDAO {
             sentencia.setInt(3, maquina.getHorasUso());
             sentencia.setDouble(4, maquina.getPotencia());
 
-            if (maquina instanceof Excavadora) {
+            if (maquina instanceof Pelicula) {
 
-                Excavadora excavadora = (Excavadora) maquina;
+                Pelicula excavadora = (Pelicula) maquina;
 
                 sentencia.setDouble(5, excavadora.getPesoToneladas());
                 sentencia.setBoolean(6, excavadora.isMantencionAlDia());
@@ -177,7 +177,7 @@ public class MaquinaDAOMySQL implements MaquinaDAO {
 
             int idTipo;
 
-            if (maquina instanceof Excavadora) {
+            if (maquina instanceof Pelicula) {
                 idTipo = 1;
             } else if (maquina instanceof CargadorFrontal) {
                 idTipo = 2;
@@ -190,9 +190,9 @@ public class MaquinaDAOMySQL implements MaquinaDAO {
             sentencia.setInt(3, maquina.getHorasUso());
             sentencia.setDouble(4, maquina.getPotencia());
 
-            if (maquina instanceof Excavadora) {
+            if (maquina instanceof Pelicula) {
 
-                Excavadora excavadora = (Excavadora) maquina;
+                Pelicula excavadora = (Pelicula) maquina;
 
                 sentencia.setDouble(5, excavadora.getPesoToneladas());
                 sentencia.setBoolean(6, excavadora.isMantencionAlDia());

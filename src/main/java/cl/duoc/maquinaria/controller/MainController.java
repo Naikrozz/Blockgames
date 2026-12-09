@@ -4,7 +4,7 @@ import cl.duoc.maquinaria.dao.MaquinaDAO;
 import cl.duoc.maquinaria.dao.PersistenciaException;
 import cl.duoc.maquinaria.dao.MaquinaDAOMySQL;
 import cl.duoc.maquinaria.model.Producto;
-import cl.duoc.maquinaria.model.Excavadora;
+import cl.duoc.maquinaria.model.Pelicula;
 import cl.duoc.maquinaria.model.CargadorFrontal;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -61,7 +61,7 @@ public class MainController {
 
     @FXML
     private void initialize() {
-        cbTipo.setItems(FXCollections.observableArrayList(Excavadora.TIPO, CargadorFrontal.TIPO));
+        cbTipo.setItems(FXCollections.observableArrayList(Pelicula.TIPO, CargadorFrontal.TIPO));
         cbTipo.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo());
 
         colId.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getId()));
@@ -123,7 +123,7 @@ public class MainController {
         txtCodigo.setText(seleccionada.getCodigo());
         txtHorasUso.setText(String.valueOf(seleccionada.getHorasUso()));
         txtPotencia.setText(String.valueOf(seleccionada.getPotencia()));
-        if (seleccionada instanceof Excavadora excavadora) {
+        if (seleccionada instanceof Pelicula excavadora) {
             txtPesoToneladas.setText(String.valueOf(excavadora.getPesoToneladas()));
             chkMantencionAlDia.setSelected(excavadora.isMantencionAlDia());
             chkCertificacion.setSelected(excavadora.isCertificacion());
@@ -198,8 +198,8 @@ public class MainController {
         int horasUso = leerEntero(txtHorasUso.getText(), "Horas de uso: debe ser un número entero.");
         double potencia = leerDecimal(txtPotencia.getText(), "Potencia: debe ser un número.");
 
-        if (Excavadora.TIPO.equals(tipo)) {
-            return new Excavadora(codigo, horasUso, potencia, leerDecimal(txtPesoToneladas.getText(), "Peso: debe ser un número."), chkMantencionAlDia.isSelected(), chkCertificacion.isSelected());
+        if (Pelicula.TIPO.equals(tipo)) {
+            return new Pelicula(codigo, horasUso, potencia, leerDecimal(txtPesoToneladas.getText(), "Peso: debe ser un número."), chkMantencionAlDia.isSelected(), chkCertificacion.isSelected());
         }
         return new CargadorFrontal(codigo, horasUso, potencia, leerDecimal(txtCapacidadBalde.getText(), "Capacidad balde: debe ser un número."));
     }
@@ -221,7 +221,7 @@ public class MainController {
     }
 
     private void actualizarCamposPorTipo() {
-        boolean esTipo1 = Excavadora.TIPO.equals(cbTipo.getValue());
+        boolean esTipo1 = Pelicula.TIPO.equals(cbTipo.getValue());
         boolean esTipo2 = CargadorFrontal.TIPO.equals(cbTipo.getValue());
         txtPesoToneladas.setDisable(!esTipo1);
         chkMantencionAlDia.setDisable(!esTipo1);
